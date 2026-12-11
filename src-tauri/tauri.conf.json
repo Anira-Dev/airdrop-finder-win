@@ -1,0 +1,34 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "AirDrop Finder",
+  "version": "0.1.0",
+  "identifier": "dev.siran.airdrop-finder",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "隔空投送",
+        "width": 940,
+        "height": 640,
+        "minWidth": 780,
+        "minHeight": 540,
+        "decorations": false,
+        "transparent": true,
+        "center": true,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all"
+  }
+}

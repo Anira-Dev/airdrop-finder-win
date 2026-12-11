@@ -1,0 +1,27 @@
+[package]
+name = "airdrop-finder-win"
+version = "0.1.0"
+description = "macOS Finder-style AirDrop client for Windows with Intel BE200 nekodrop backend"
+authors = ["SiRan-Dev"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+window-vibrancy = "0.6"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
